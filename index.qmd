@@ -1,7 +1,7 @@
 ---
 title: "Matt Martin"
 pagetitle: "About"
-description: "Assistant Professor of Political Science at the University of South Carolina and Associate Director of the Comparative Constitutions Project"
+description: "Assistant Professor of Political Science at the University of South Carolina, studying constitution-making and U.S. immigration enforcement."
 # Link previews take their title from `pagetitle`, which would label the home
 # page "About" with no name; every other page's preview ends in "Matt Martin".
 open-graph:
