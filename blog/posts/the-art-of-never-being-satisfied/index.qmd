@@ -2,6 +2,7 @@
 title: "The Art of Never Being Satisfied"
 description: "A guide to writing for perfectionists."
 image: "Gettysburg.jpg"
+thumbnail: "thumb.jpg"
 aliases:
   - /blog/posts/the-art-of-never-being-satisfied.html
 date: 01-17-2023

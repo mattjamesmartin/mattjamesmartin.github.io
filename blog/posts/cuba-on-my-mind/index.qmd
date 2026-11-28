@@ -2,6 +2,7 @@
 title: "Cuba On My Mind"
 description: "Photos and reflections from Havana."
 image: "Cuba.JPG"
+thumbnail: "thumb.jpg"
 aliases:
   - /blog/posts/cuba-on-my-mind.html
   - /blog/posts/Cuba.html

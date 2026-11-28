@@ -2,6 +2,7 @@
 title: "Reintroducing Friction"
 description: "An AI policy for the classroom."
 image: "AI.jpeg"
+thumbnail: "thumb.jpg"
 aliases:
   - /blog/posts/reintroducing-friction.html
 date: 03-19-2026

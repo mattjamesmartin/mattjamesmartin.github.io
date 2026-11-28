@@ -2,6 +2,7 @@
 title: "Goodbye, Seattle"
 description: "An homage to our home for the last two years."
 image: "discovery.jpg"
+thumbnail: "thumb.jpg"
 date: 07-24-2026
 categories:
   - Places

@@ -2,6 +2,7 @@
 title: "Writing with OCD"
 description: "When every word, space, and letter becomes a battleground."
 image: "OCD.jpg"
+thumbnail: "thumb.jpg"
 aliases:
   - /blog/posts/writing-with-ocd.html
 date: 08-28-2025

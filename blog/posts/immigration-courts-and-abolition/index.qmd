@@ -2,6 +2,7 @@
 title: "Immigration Courts and Abolition"
 description: "An abolitionist response to the call for independent immigration courts."
 image: "justice.jpeg"
+thumbnail: "thumb.jpg"
 aliases:
   - /blog/posts/immigration-courts-and-abolition.html
 date: 07-17-2021

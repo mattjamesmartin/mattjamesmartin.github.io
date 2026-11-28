@@ -774,51 +774,78 @@ body:has(#listing-posts) {
 }
 
 // ------------------------------------------------------------------
-// Blog rows
+// Blog rows: thumbnail | title, date · read time, description, tags
 // ------------------------------------------------------------------
 .va-post {
   display: grid;
-  grid-template-columns: 150px 1fr 140px;
-  gap: 28px; padding: 32px 0;
+  grid-template-columns: 216px 1fr;
+  gap: 28px; padding: 28px 0;
   align-items: start;
 
   & + .va-post { border-top: 1px solid $rule-medium; }
+  // A post with no image: let the text take the full row.
+  &.no-thumb { grid-template-columns: 1fr; }
 }
-.va-postdate {
-  padding-top: 10px;
-  font-size: 13.5px; font-weight: 500;
-  color: $teal;
-  letter-spacing: 0.02em;
-  font-feature-settings: "tnum" on, "lnum" on;
-  white-space: nowrap;
+// Fixed 3:2 frame, so rows line up whatever shape the source image is.
+.va-postthumb {
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 2px;
+  background: $paper-shadow;
+  // Lines the image's top edge up with the title's cap height.
+  margin-top: 4px;
+
+  img {
+    display: block;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: opacity .15s;
+  }
+  &:hover img { opacity: 0.9; }
 }
 .va-posttitle {
   font-size: 26px; line-height: 1.16;
   font-weight: 500; letter-spacing: -0.014em;
   color: $ink;
 }
+.va-postmeta {
+  display: flex; flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 8px;
+  font-size: 13.5px; line-height: 1.4;
+
+  .dot { color: $meta-dot; }
+}
+.va-postdate {
+  font-weight: 500;
+  color: $teal;
+  letter-spacing: 0.02em;
+  font-feature-settings: "tnum" on, "lnum" on;
+  white-space: nowrap;
+}
+.va-postmins { color: $ink-faint; }
 .va-postdesc {
   font-size: 16px; line-height: 1.55;
-  color: $ink-soft; margin-top: 8px;
+  color: $ink-soft; margin-top: 10px;
   max-width: 560px;
 }
-.va-postmeta {
-  display: flex; flex-direction: column; gap: 8px;
-  align-items: flex-start; padding-top: 10px;
-}
-.va-postmins {
-  font-size: 12.5px; color: $ink-faint;
-}
 
+// Tablets and narrow windows: a smaller thumbnail keeps the text column wide
+// enough beside the Categories sidebar.
+@media (max-width: 991.98px) {
+  .va-post { grid-template-columns: 168px 1fr; gap: 22px; }
+}
 @media (max-width: $bp-mobile) {
-  .va-post {
-    grid-template-columns: 1fr;
-    gap: 10px; padding: 26px 0;
-  }
-  .va-postdate { padding-top: 0; }
+  .va-post { padding: 26px 0; }
   .va-posttitle { font-size: 22px; }
   .va-postdesc { font-size: 15.5px; }
-  .va-postmeta { padding-top: 0; }
+}
+// Phones: stack, image across the full column with the text beneath. Kept to
+// phone widths only; stacked on a tablet the image filled most of the screen.
+@media (max-width: 520px) {
+  .va-post { grid-template-columns: 1fr; gap: 16px; }
+  .va-postthumb { margin-top: 0; }
 }
 
 // ------------------------------------------------------------------
