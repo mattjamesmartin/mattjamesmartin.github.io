@@ -2,9 +2,6 @@
 title: "Blog"
 description: "Essays on fieldwork, writing, and life outside work."
 title-block-banner: true
-# Blank author suppresses the default author set in blog/_metadata.yml, which
-# would otherwise render in this listing page's title block.
-author: ""
 listing:
   - id: posts
     contents: "posts/**/**.qmd"

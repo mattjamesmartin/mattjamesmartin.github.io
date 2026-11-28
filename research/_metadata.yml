@@ -5,9 +5,3 @@ date-format: "MMMM YYYY"
 toc: false
 
 include-back-link: true
-
-# Default knitr options
-execute:
-  echo: false
-  message: false
-  warning: false

@@ -28,9 +28,6 @@ $meta-dot:     #b3c9bd;  // pale sage separator dots
 // Typography
 $font-family-sans-serif: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
 $headings-font-family:   'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-$navbar-font-family:     'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-$toc-font-family:        'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-$footer-font-family:     'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
 
 // Bootstrap-flavor overrides Quarto reads
 $body-bg:    $paper;
@@ -49,7 +46,6 @@ $border-radius-sm: 2px;
 $border-radius-lg: 2px;
 
 $toc-color:        $ink-faint;
-$toc-active-color: $teal;
 
 // Breakpoints
 $bp-mobile: 720px;
@@ -146,34 +142,12 @@ a { text-decoration: none; }
     }
   }
 
-  .quarto-navbar-tools {
-    margin-left: 8px;
-
-    a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 4px;
-      color: rgba(255, 255, 255, 0.78);
-      transition: color .12s, background .12s;
-
-      &:hover {
-        color: #fff;
-        background: rgba(255, 255, 255, 0.10);
-      }
-    }
-    iconify-icon, svg, i {
-      font-size: 20px;
-      width: 20px;
-      height: 20px;
-    }
-  }
+  // Quarto emits this container empty (the social links render as .nav-link
+  // items), but its margin still spaces the search button.
+  .quarto-navbar-tools { margin-left: 8px; }
 }
 
-// The right-hand social links render as .nav-link items (the .quarto-navbar-tools
-// container Quarto emits stays empty). Iconify's inline mode adds
+// The right-hand social links render as .nav-link items. Iconify's inline mode adds
 // vertical-align:-0.125em, which pushed the ORCID glyph's bottom past the navbar's
 // painted edge — it read as clipped. Center the icon on the line instead.
 .navbar .nav-link iconify-icon { vertical-align: middle; }
@@ -437,8 +411,7 @@ main p a {
   border-top: 1px solid $rule-medium;
   margin-top: 32px;
 
-  &:first-of-type,
-  main > &:first-child {
+  &:first-of-type {
     border-top: none;
     margin-top: 0;
     padding-top: 12px;
@@ -1022,7 +995,6 @@ body:has(.va-detail) main > section.level2:first-of-type {
   padding-top: 0;
 }
 body:has(.va-detail) main > section.level2:first-of-type > h2:first-child,
-body:has(.va-detail) main > h2:first-of-type,
 body:has(.va-detail) main > p:first-of-type {
   margin-top: 0;
 }
@@ -1388,9 +1360,6 @@ h5.quarto-listing-category-title {
   }
 }
 
-// Category chips in the title block (Quarto emits when listing has categories)
-.quarto-title-block .quarto-categories { display: none; }
-
 // "No matching items" empty state for listings
 .listing-no-matching {
   padding: 28px 0;
@@ -1399,4 +1368,3 @@ h5.quarto-listing-category-title {
   font-style: italic;
 }
 
-.listing-actions-group { display: none; }

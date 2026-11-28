@@ -27,4 +27,4 @@ pub-info:
     icon: fa-brands fa-github
 ---
 
-{{< meta pub-info.abstract >}} {{< fa blank >}}
+{{< meta pub-info.abstract >}}
