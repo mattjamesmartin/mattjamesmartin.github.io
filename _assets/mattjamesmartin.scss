@@ -248,13 +248,16 @@ main.content { margin-bottom: 0; }
 // Scoped to `main p a` so it does not match listing titles, action
 // buttons, tag chips, etc. — those define their own link styling.
 // ------------------------------------------------------------------
+// Teal with a teal underline, so a link is visible at a glance. They used to
+// be body-text ink over a pale rule, which made a run of links (the journals in
+// the bio) read as plain text.
 main p a {
-  color: $ink;
-  box-shadow: inset 0 -1px 0 $rule-soft;
+  color: $teal;
+  box-shadow: inset 0 -1px 0 rgba($teal, 0.4);
   padding-bottom: 1px;
   transition: color .12s, box-shadow .12s;
 
-  &:hover { color: $teal; box-shadow: inset 0 -1px 0 $teal; }
+  &:hover { color: $teal-deep; box-shadow: inset 0 -1px 0 $teal; }
   &:has(> img), &:has(> picture) {
     box-shadow: none;
     padding-bottom: 0;
