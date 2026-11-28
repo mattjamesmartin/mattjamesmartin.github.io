@@ -1,6 +1,13 @@
 ---
 title: "Matt Martin"
 pagetitle: "About"
+description: "Assistant Professor of Political Science at the University of South Carolina and Associate Director of the Comparative Constitutions Project"
+# Link previews take their title from `pagetitle`, which would label the home
+# page "About" with no name; every other page's preview ends in "Matt Martin".
+open-graph:
+  title: "Matt Martin"
+twitter-card:
+  title: "Matt Martin"
 title-block-style: none
 page-layout: full
 listing:
@@ -17,7 +24,11 @@ listing:
     <img src="imgs/headshot.jpg" alt="Matt Martin" width="760" height="950" fetchpriority="high">
   </div>
   <div class="va-namecard">
-    <div class="name">Matt Martin <span class="pronouns">he/him</span></div>
+    <!-- The name is the page's h1. Quarto's own title h1 is hidden on this
+         page (see "Hide Quarto's default title block" in the stylesheet), and a
+         hidden heading is invisible to screen readers too. The pronouns stay
+         outside it so the heading reads as just the name. -->
+    <div class="name"><h1>Matt Martin</h1> <span class="pronouns">he/him</span></div>
     <div class="va-appointment">
       <div class="role">Assistant Professor</div>
       <div class="dept"><a href="https://sc.edu/study/colleges_schools/artsandsciences/political_science/index.php">Department of Political Science</a></div>

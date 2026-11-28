@@ -86,6 +86,29 @@ body {
 a { text-decoration: none; }
 
 // ------------------------------------------------------------------
+// Skip link (markup and script in _assets/skip-link.html, included site-wide
+// from _quarto.yml). Off-screen until a keyboard user tabs to it, then it sits over the navbar's
+// top-left corner. It is the first focusable thing on every page, so one Tab
+// and Enter jumps past the navigation and icons to the content.
+// ------------------------------------------------------------------
+.va-skip {
+  position: absolute; left: 12px; top: -100px;
+  z-index: 2000; // above the fixed navbar (1030)
+  padding: 10px 16px;
+  background: #fff; color: $teal;
+  font-size: 15px; font-weight: 500;
+  border: 2px solid $teal; border-radius: 2px;
+
+  &:focus { top: 10px; color: $teal; }
+}
+// Where the skip link lands: clear of the fixed navbar, and without a focus
+// ring around the whole content area.
+#quarto-document-content {
+  scroll-margin-top: 80px;
+  &:focus { outline: none; }
+}
+
+// ------------------------------------------------------------------
 // Navbar  (Quarto emits .navbar / .navbar-brand / .nav-link)
 // ------------------------------------------------------------------
 .navbar {
@@ -303,6 +326,11 @@ main p a {
     // a ~320px phone the pronouns wrap, and a margin would leave them indented.
     display: flex; flex-wrap: wrap; align-items: baseline;
     gap: 2px 11px;
+  }
+  // The name itself is the page's h1; it takes its whole look from .name.
+  .name h1 {
+    font: inherit; letter-spacing: inherit; color: inherit;
+    margin: 0; padding: 0; opacity: 1;
   }
   // Pronouns sit on the name's baseline but in the appointment lines' voice
   // (same size, weight, and color as .dept / .org), so they read as a label.

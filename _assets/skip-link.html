@@ -1,0 +1,22 @@
+<a class="va-skip" href="#quarto-document-content">Skip to content</a>
+<script>
+// Skip link, included on every page from _quarto.yml and styled by .va-skip.
+//
+// Quarto places `include-before-body` inside <main>, after the navbar, but a
+// skip link only helps if it is the first thing a keyboard reaches. So move it
+// to the very top of <body>. This runs as the page is parsed, before anything
+// is shown.
+(function () {
+  var link = document.querySelector('.va-skip');
+  var main = document.getElementById('quarto-document-content');
+  if (!link) return;
+  document.body.insertBefore(link, document.body.firstChild);
+  if (!main) return;
+  // Following the link scrolls to the content; also hand it keyboard focus, so
+  // the next Tab continues from there in every browser.
+  link.addEventListener('click', function () {
+    main.setAttribute('tabindex', '-1');
+    main.focus();
+  });
+})();
+</script>

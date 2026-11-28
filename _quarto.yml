@@ -81,6 +81,8 @@ format:
     grid:
       body-width: 900px
     toc: false
+    # "Skip to content" link for keyboard users, on every page.
+    include-before-body: _assets/skip-link.html
     anchor-sections: true
     fig-cap-location: margin
     reference-location: margin

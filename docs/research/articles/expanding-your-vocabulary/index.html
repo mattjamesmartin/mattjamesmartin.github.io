@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-028586fb4b3c0241fe001addfa9b07bc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-af2c3347b78fcc63ac1659291ceed00a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="../../../site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
 <script src="../../../site_libs/quarto-contrib/iconify-2.0.0/iconify-icon.min.js"></script>
@@ -173,6 +173,28 @@ gtag('config', 'G-EL33VJN6EN', { 'anonymize_ip': true});
     
 <!-- main -->
 <main class="content" id="quarto-document-content">
+<a class="va-skip" href="#quarto-document-content">Skip to content</a>
+<script>
+// Skip link, included on every page from _quarto.yml and styled by .va-skip.
+//
+// Quarto places `include-before-body` inside <main>, after the navbar, but a
+// skip link only helps if it is the first thing a keyboard reaches. So move it
+// to the very top of <body>. This runs as the page is parsed, before anything
+// is shown.
+(function () {
+  var link = document.querySelector('.va-skip');
+  var main = document.getElementById('quarto-document-content');
+  if (!link) return;
+  document.body.insertBefore(link, document.body.firstChild);
+  if (!main) return;
+  // Following the link scrolls to the content; also hand it keyboard focus, so
+  // the next Tab continues from there in every browser.
+  link.addEventListener('click', function () {
+    main.setAttribute('tabindex', '-1');
+    main.focus();
+  });
+})();
+</script>
 
 <header id="title-block-header" class="quarto-title-block default">
   <div class="va-detail">
