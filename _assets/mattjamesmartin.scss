@@ -67,6 +67,36 @@ $home-width: 280px + 56px + $measure;
 $post-measure: 720px;
 
 
+/*-- scss:mixins --*/
+
+// ------------------------------------------------------------------
+// Link styles. Teal is reserved for things you can click, and every text link
+// on the site takes one of these two looks, so they cannot drift apart:
+//
+//   link-primary  teal text over a teal underline. Links in running text and
+//                 the links beside research and teaching entries.
+//   link-quiet    the text keeps its own (grey) colour over a pale rule.
+//                 Secondary navigation: tags, back links, the DOI.
+//
+// Both go teal on hover. Entry and post titles are headline links and use
+// neither: dark, no underline. Footer links are white on teal and are styled
+// in the footer block. Padding under the text is left to each use.
+// ------------------------------------------------------------------
+@mixin link-primary {
+  color: $teal;
+  box-shadow: inset 0 -1px 0 rgba($teal, 0.4);
+  transition: color .12s, box-shadow .12s;
+
+  &:hover { color: $teal-deep; box-shadow: inset 0 -1px 0 $teal; }
+}
+@mixin link-quiet {
+  box-shadow: inset 0 -1px 0 $rule-soft;
+  transition: color .12s, box-shadow .12s;
+
+  &:hover { color: $teal; box-shadow: inset 0 -1px 0 $teal; }
+}
+
+
 /*-- scss:rules --*/
 
 // ------------------------------------------------------------------
@@ -245,16 +275,10 @@ main.content { margin-bottom: 0; }
 // Scoped to `main p a` so it does not match listing titles, action
 // buttons, tag chips, etc. — those define their own link styling.
 // ------------------------------------------------------------------
-// Teal with a teal underline, so a link is visible at a glance. They used to
-// be body-text ink over a pale rule, which made a run of links (the journals in
-// the bio) read as plain text.
 main p a {
-  color: $teal;
-  box-shadow: inset 0 -1px 0 rgba($teal, 0.4);
+  @include link-primary;
   padding-bottom: 1px;
-  transition: color .12s, box-shadow .12s;
 
-  &:hover { color: $teal-deep; box-shadow: inset 0 -1px 0 $teal; }
   &:has(> img), &:has(> picture) {
     box-shadow: none;
     padding-bottom: 0;
@@ -334,14 +358,10 @@ main p a {
     color: $ink-muted; font-weight: 400;
     margin-top: 2px;
   }
-  // Same quiet underline as prose links (`main p a` doesn't reach these divs).
   a {
+    @include link-quiet;
     color: inherit;
-    box-shadow: inset 0 -1px 0 $rule-soft;
     padding-bottom: 1px;
-    transition: color .12s, box-shadow .12s;
-
-    &:hover { color: $teal; box-shadow: inset 0 -1px 0 $teal; }
   }
 }
 
@@ -508,8 +528,9 @@ main p a {
   overflow: hidden;
 
   .venue { color: $ink; font-weight: 400; font-style: italic; }
+  // Not teal: teal is kept for things you can click (see the link mixins).
   .year, .status {
-    color: $teal; font-weight: 400;
+    font-weight: 400;
     letter-spacing: 0.02em;
     font-feature-settings: "tnum" on, "lnum" on;
   }
@@ -576,30 +597,23 @@ main p a {
 }
 .va-pubtag,
 a.va-pubtag {
+  @include link-quiet;
   font-size: 14px; letter-spacing: 0.005em;
   color: $ink-faint;
   padding: 0 0 2px;
-  box-shadow: inset 0 -1px 0 $rule-soft;
   font-weight: 400;
   text-decoration: none;
-  transition: color .12s, box-shadow .12s;
   display: inline-block;
   cursor: pointer;
-
-  &:hover { color: $teal; box-shadow: inset 0 -1px 0 $teal; }
 }
 .va-publinks {
   display: flex; flex-direction: column; gap: 6px;
   align-items: flex-start; padding-top: 4px;
 }
 .va-publink {
+  @include link-primary;
   font-size: 14px; font-weight: 500;
-  color: $ink;
-  box-shadow: inset 0 -1px 0 $rule-soft;
   padding: 0 0 2px;
-  transition: box-shadow .12s, color .12s;
-
-  &:hover { color: $teal; box-shadow: inset 0 -1px 0 $teal; }
 }
 @media (max-width: $bp-mobile) {
   .va-pubentry {
@@ -640,7 +654,7 @@ a.va-pubtag {
 #listing-selected-work .va-pubyear {
   padding-top: 4px;
   font-size: 13.5px; font-weight: 500;
-  color: $teal;
+  color: $ink-muted;
   letter-spacing: 0.02em;
   font-feature-settings: "tnum" on, "lnum" on;
   white-space: nowrap;
@@ -666,7 +680,7 @@ a.va-pubtag {
 
   .type {
     font-size: 13px;
-    color: $teal; font-weight: 700;
+    color: $ink-muted; font-weight: 700;
     padding-top: 4px;
   }
   .ow-title {
@@ -707,7 +721,7 @@ a.va-pubtag {
 .va-coursecode {
   font-size: 13px; font-weight: 500;
   letter-spacing: 0.06em;
-  color: $teal;
+  color: $ink-muted;
   font-feature-settings: "tnum" on, "lnum" on;
 }
 .va-coursetitle {
@@ -832,7 +846,7 @@ body:has(#listing-posts) {
 }
 .va-postdate {
   font-weight: 500;
-  color: $teal;
+  color: $ink-muted;
   letter-spacing: 0.02em;
   font-feature-settings: "tnum" on, "lnum" on;
   white-space: nowrap;
@@ -911,13 +925,11 @@ a.va-cv-download {
   .dot { color: $meta-dot; }
   button {
     background: none; border: 0;
+    @include link-quiet;
     padding: 0 0 2px;
     font: inherit; color: $ink-muted;
-    box-shadow: inset 0 -1px 0 $rule-soft;
     cursor: pointer;
-    transition: color .12s, box-shadow .12s;
 
-    &:hover { color: $teal; box-shadow: inset 0 -1px 0 $teal; }
     &[aria-pressed="true"] {
       color: $teal; font-weight: 500;
       box-shadow: inset 0 -1px 0 $teal;
@@ -963,13 +975,11 @@ a.va-cv-download {
 
 .va-backlink {
   display: inline-flex; align-items: center; gap: 8px;
+  @include link-quiet;
   font-size: 14px; color: $ink-faint;
-  box-shadow: inset 0 -1px 0 $rule-soft;
   padding-bottom: 2px;
-  transition: color .12s, box-shadow .12s;
   margin-bottom: 36px;
 
-  &:hover { color: $teal; box-shadow: inset 0 -1px 0 $teal; }
   .arrow { color: $teal; }
 }
 
@@ -977,13 +987,11 @@ a.va-cv-download {
 // page. Same treatment, arrow trailing, sized to sit below the listing.
 .va-morelink {
   display: inline-flex; align-items: center; gap: 8px;
+  @include link-quiet;
   font-size: 14px; color: $ink-faint;
-  box-shadow: inset 0 -1px 0 $rule-soft;
   padding-bottom: 2px;
   flex: 0 0 auto;
-  transition: color .12s, box-shadow .12s;
 
-  &:hover { color: $teal; box-shadow: inset 0 -1px 0 $teal; }
   .arrow { color: $teal; }
 }
 
@@ -1052,18 +1060,15 @@ body:has(.va-detail) main section {
 
   .va-pubmeta-items { row-gap: 6px; }
   .venue { color: $ink; font-style: italic; }
-  .year, .status { color: $teal; letter-spacing: 0.02em; }
+  .year, .status { letter-spacing: 0.02em; }
   .doi,
   a.doi {
+    @include link-quiet;
     color: $ink-faint;
     font-family: ui-monospace, 'SF Mono', Menlo, monospace;
     font-size: 12.5px;
-    box-shadow: inset 0 -1px 0 $rule-soft;
     padding-bottom: 1px;
     text-decoration: none;
-    transition: color .12s, box-shadow .12s;
-
-    &:hover { color: $teal; box-shadow: inset 0 -1px 0 $teal; }
   }
 }
 // On article pages, meta sits below the author list and needs extra top spacing.
@@ -1122,7 +1127,7 @@ body:has(.va-detail) main section {
 
   .lbl {
     font-weight: 700;
-    color: $teal;
+    color: $ink;
     margin-right: 4px;
   }
 }
@@ -1172,13 +1177,9 @@ body:has(.va-detail) main section {
   }
   .home {
     display: inline-flex; align-items: center; gap: 8px;
+    @include link-primary;
     font-size: 14px; font-weight: 700;
-    color: $ink;
-    box-shadow: inset 0 -1px 0 $teal;
     padding-bottom: 2px;
-    transition: color .12s, box-shadow .12s;
-
-    &:hover { color: $teal; box-shadow: inset 0 -1px 0 $teal; }
   }
 }
 
@@ -1232,6 +1233,7 @@ footer.footer {
     font-size: 14px;
   }
 
+  // White on teal: the one place links take neither shared link style.
   a {
     color: #fff;
     box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.4);
@@ -1364,12 +1366,9 @@ h5.quarto-listing-category-title {
       flex: none;
       background: none; border: 0;
       padding: 6px 0 3px;
-      font: inherit; color: $teal; font-weight: 500;
-      box-shadow: inset 0 -1px 0 $rule-soft;
+      @include link-primary;
+      font: inherit; font-weight: 500;
       cursor: pointer;
-      transition: box-shadow .12s;
-
-      &:hover { box-shadow: inset 0 -1px 0 $teal; }
     }
   }
 }
