@@ -1,5 +1,6 @@
 ---
 title: "Measuring constitutional preferences: A new method for analyzing public consultation data"
+description: "A new method, using natural language processing, to identify the constitutional topics of most concern to citizens in Chile's public consultations."
 date: 2023-12-14
 author:
   - name: Andrés Cruz

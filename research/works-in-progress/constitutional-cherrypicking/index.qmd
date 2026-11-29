@@ -1,5 +1,6 @@
 ---
 title: "Constitutional Cherry-Picking: Constructing 'The People' in Participatory Constitution-Making"
+description: "Argues that constitution drafters cherry-pick public consultation, invoking it selectively to fit their positions, with evidence from Chile and Cuba."
 sort: 2
 author:
   - name: Matthew Martin

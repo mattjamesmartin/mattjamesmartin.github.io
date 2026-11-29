@@ -1,5 +1,6 @@
 ---
 title: Curriculum Vitae
+description: "Curriculum vitae of Matt Martin, available in English and Spanish."
 title-block-banner: true
 page-layout: full
 toc: false

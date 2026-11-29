@@ -1,5 +1,6 @@
 ---
 title: "When Experience Meets Environment: Professional Backgrounds, Court Composition, and Decision-Making in Immigration Court"
+description: "How judges' professional backgrounds and the composition of their court shape decisions in U.S. immigration courts, across more than 550,000 decisions."
 sort: 1
 author:
   - name: Sara Heridia

@@ -1,5 +1,6 @@
 ---
 title: "Expanding Your Vocabulary: A Framework for Topic Integration in Texts"
+description: "Introduces segments-as-topic (SAT), a four-stage method combining automation and human expertise to add new topics to vocabularies that categorize texts."
 date: 2026-04-27
 author:
   - name: Roy Gardner

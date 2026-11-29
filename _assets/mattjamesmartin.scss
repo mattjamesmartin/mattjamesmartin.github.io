@@ -537,23 +537,22 @@ main p a {
 }
 .va-pubauthors + .va-pubmeta { margin-top: 3px; }
 // Shared by the research listing and the article pages' title block.
-// Every item carries its separator dot in a gutter on its left, and the row is
-// pulled left by the same amount so the gutter of the first item on each line falls
+// Every item carries its separator dot in a 24px gutter on its left, and the
+// row is pulled 24px left so the gutter of the first item on each line falls
 // outside .va-pubmeta and is clipped. However the line wraps, a dot only ever
 // appears between two items, never at the start or end of a line.
 .va-pubmeta-items {
-  --va-gutter: 24px;
   display: flex; flex-wrap: wrap; align-items: baseline;
   row-gap: 3px;
-  margin-left: calc(-1 * var(--va-gutter));
+  margin-left: -24px;
 
   > * {
     position: relative;
-    padding-left: var(--va-gutter);
+    padding-left: 24px;
 
     &::before {
       content: "·";
-      position: absolute; left: calc(var(--va-gutter) / 2 - 2px);
+      position: absolute; left: 10px;
       color: $meta-dot;
       font-style: normal; letter-spacing: 0;
     }
@@ -709,7 +708,7 @@ a.va-pubtag {
 .va-course {
   display: grid;
   grid-template-columns: 130px 1fr 120px;
-  gap: 28px; padding: 36px 0;
+  gap: 28px; padding: 28px 0;
   align-items: start;
 
   & + .va-course { border-top: 1px solid $rule-medium; }
@@ -1078,13 +1077,11 @@ body:has(.va-detail) main section {
 .va-detail-authors {
   font-size: 15px; color: $ink-soft;
   margin-top: 14px; line-height: 1.55;
-  // Authors are separated the same way as the publication line below them
-  // (see .va-pubmeta-items), which also keeps each name on one line.
-  overflow: hidden;
-
-  .va-pubmeta-items { --va-gutter: 18px; row-gap: 0; }
+  // Comma-separated, as on the Research list. Lines break between authors,
+  // never inside a name.
+  .author { white-space: nowrap; }
   .author b { font-weight: 500; }
-  .aff { color: $ink-faint; font-size: 13.5px; }
+  .aff { color: $ink-faint; font-size: 14px; }
 }
 .va-detail-actions {
   display: flex; flex-wrap: wrap; gap: 10px 8px;
@@ -1121,7 +1118,7 @@ body:has(.va-detail) main section {
 
 .va-detail-extra {
   margin-top: 18px;
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.5;
   color: $ink-muted;
   max-width: 720px;
@@ -1138,7 +1135,6 @@ body:has(.va-detail) main section {
   .va-backlink { margin-bottom: 24px; }
   .va-detail-title { font-size: 28px; line-height: 1.15; }
   .va-detail-authors { font-size: 14px; }
-  .va-detail-meta { font-size: 13px; }
   .va-detail-meta .doi { font-size: 12.5px; word-break: break-all; }
   // Two equal columns so every button is the same size regardless of count.
   // (A flex-basis of 0 forced all buttons onto one squeezed row; a stretched

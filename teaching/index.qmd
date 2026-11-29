@@ -1,6 +1,6 @@
 ---
 title: "Teaching"
-description: "Courses on constitutional politics, the judiciary, and quantitative methods at USC and UT Austin."
+description: "Courses on constitutional politics, the judiciary, and research methods at the University of South Carolina and the University of Texas at Austin."
 title-block-banner: true
 listing:
   - id: courses

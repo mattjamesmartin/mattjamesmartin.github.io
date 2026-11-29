@@ -14,9 +14,12 @@
       <% } %>
     </div>
     <div>
-      <% var primaryUrl = (course.actions && course.actions.length) ? course.actions[0].url : null; %>
+      <% // Site-wide rule: a link to a PDF opens in a new tab; any other link
+         // opens in the same tab.
+         var newTab = function (url) { return /\.pdf$/i.test(url || '') ? ' target="_blank" rel="noopener"' : ''; };
+         var primaryUrl = (course.actions && course.actions.length) ? course.actions[0].url : null; %>
       <% if (primaryUrl) { %>
-      <h3 class="va-coursetitle"><a href="<%= primaryUrl %>" target="_blank" rel="noopener noreferrer"><%= course.title %></a></h3>
+      <h3 class="va-coursetitle"><a href="<%= primaryUrl %>"<%= newTab(primaryUrl) %>><%= course.title %></a></h3>
       <% } else { %>
       <h3 class="va-coursetitle"><%= course.title %></h3>
       <% } %>
@@ -30,7 +33,7 @@
     <div class="va-courseside">
       <% if (course.actions && course.actions.length) { %>
         <% for (const action of course.actions) { %>
-        <a class="va-publink" href="<%= action.url %>" target="_blank" rel="noopener noreferrer"><%= action.name %></a>
+        <a class="va-publink" href="<%= action.url %>"<%= newTab(action.url) %>><%= action.name %></a>
         <% } %>
       <% } %>
     </div>

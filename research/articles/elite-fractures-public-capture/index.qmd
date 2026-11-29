@@ -1,5 +1,6 @@
 ---
 title: "Elite Fractures, Public Capture: The Strategic Use of Public Consultation in Global Constitution-Making"
+description: "Argues that public consultation in constitution-making is a tool for elite contestation of power, using an original dataset of 300 consultations."
 date: 2025-01-10
 author:
   - name: Matthew Martin

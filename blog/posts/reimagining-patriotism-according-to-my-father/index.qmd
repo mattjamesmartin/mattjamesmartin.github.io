@@ -1,6 +1,6 @@
 ---
 title: "Reimagining Patriotism, According to My Father"
-description: "A letter to the editors of the Harper Review"
+description: "A letter to the editors of the Harper Review."
 image: "thestreet.jpg"
 thumbnail: "thumb.jpg"
 aliases:

@@ -1,5 +1,6 @@
 ---
 title: "Consultation Without Consensus: Lessons from the Chilean Constitutional Convention (2021-2022)"
+description: "Drawing on 30 interviews, this research note examines why the Chilean Constitutional Convention's ambitious participatory experiment faltered."
 date: 2025-12-20
 author:
   - name: Matthew Martin

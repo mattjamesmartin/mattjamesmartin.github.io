@@ -8,13 +8,12 @@
       <h1 class="va-detail-title">$title$</h1>
 
       $if(author)$
-      <div class="va-detail-authors"><div class="va-pubmeta-items">
-        $for(author)$<span class="author">$if(author.name)$$if(author.url)$<a href="$author.url$">$author.name$</a>$else$$author.name$$endif$$if(author.affiliation)$ <span class="aff">— $author.affiliation$</span>$endif$$else$$author$$endif$</span>$endfor$
-      </div></div>
+      <div class="va-detail-authors">$for(author)$<span class="author">$if(author.name)$$if(author.url)$<a href="$author.url$">$author.name$</a>$else$$author.name$$endif$$if(author.affiliation)$ <span class="aff">— $author.affiliation$</span>$endif$$else$$author$$endif$</span>$sep$, $endfor$</div>
       $endif$
 
       $if(pub-info)$
-      <!-- The separator dots are drawn in CSS (.va-pubmeta-items), so a wrapped
+      <!-- Local links (the PDFs) open in a new tab; see the buttons below.
+           The separator dots are drawn in CSS (.va-pubmeta-items), so a wrapped
            line never starts or ends with one. The DOI link sits in its own
            span so its underline stops short of the dot beside it. -->
       <div class="va-detail-meta"><div class="va-pubmeta-items">
@@ -28,7 +27,7 @@
 
       $if(pub-info.links)$
       <div class="va-detail-actions">
-        $for(pub-info.links)$<a class="va-detail-action" href="$pub-info.links.url$">$pub-info.links.name$$if(pub-info.links.icon)$ <i class="$pub-info.links.icon$"></i>$endif$</a>$endfor$
+        $for(pub-info.links)$<a class="va-detail-action" href="$pub-info.links.url$"$if(pub-info.links.local)$ target="_blank" rel="noopener"$endif$>$pub-info.links.name$$if(pub-info.links.icon)$ <i class="$pub-info.links.icon$"></i>$endif$</a>$endfor$
       </div>
       $endif$
 

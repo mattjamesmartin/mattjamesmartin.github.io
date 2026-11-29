@@ -38,7 +38,7 @@ include-after-body: ../_assets/filter-bar.html
     <span class="type">Data story</span>
     <div>
       <h3 class="ow-title"><a href="https://www.constituteproject.org/data-stories/chile-2023-proposal">12 Core Attributes of the Chilean Constitutional Proposal</a></h3>
-      <div class="va-pubauthors">Zachary Elkins, <b>Matthew Martin</b>, Ashley Moran &amp; Guillermo P&eacute;rez</div>
+      <div class="va-pubauthors">Zachary Elkins, <b>Matthew Martin</b>, Ashley Moran, Guillermo P&eacute;rez</div>
       <div class="va-pubmeta"><div class="va-pubmeta-items"><span class="venue">Constitute Project</span><span class="year">2023</span></div></div>
       <div class="va-pubtags">
         <span class="va-pubtag listing-category" data-cat="Chile">Chile</span>
@@ -50,7 +50,7 @@ include-after-body: ../_assets/filter-bar.html
     <span class="type">Translation</span>
     <div>
       <h3 class="ow-title"><a href="https://www.constituteproject.org/constitution/Chile_2023DD">Chile 2023 &mdash; Draft of 30 Oct 2023</a></h3>
-      <div class="va-pubauthors"><b>Matthew Martin</b> &amp; Guillermo P&eacute;rez</div>
+      <div class="va-pubauthors"><b>Matthew Martin</b>, Guillermo P&eacute;rez</div>
       <div class="va-pubmeta"><div class="va-pubmeta-items"><span class="venue">Constitute Project</span><span class="year">2023</span></div></div>
       <div class="ow-note">Translation of the Chilean constitutional proposal</div>
       <div class="va-pubtags">

@@ -1,5 +1,6 @@
 ---
 title: "Deportation by Design: How Political Entrepreneurs Engineered Crime-Based Deportation in the United States"
+description: "Traces crime-based deportation in the United States to an understudied section of the 1986 Immigration Reform and Control Act and reforms in 1988 and 1990."
 date: 2026-04-01
 author:
   - name: Matthew Martin
