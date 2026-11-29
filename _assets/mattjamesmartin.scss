@@ -515,22 +515,24 @@ main p a {
   }
 }
 .va-pubauthors + .va-pubmeta { margin-top: 3px; }
-// Every item carries its separator dot in a 24px gutter on its left, and the
-// row is pulled 24px left so the gutter of the first item on each line falls
+// Shared by the research listing and the article pages' title block.
+// Every item carries its separator dot in a gutter on its left, and the row is
+// pulled left by the same amount so the gutter of the first item on each line falls
 // outside .va-pubmeta and is clipped. However the line wraps, a dot only ever
 // appears between two items, never at the start or end of a line.
 .va-pubmeta-items {
-  display: flex; flex-wrap: wrap;
+  --va-gutter: 24px;
+  display: flex; flex-wrap: wrap; align-items: baseline;
   row-gap: 3px;
-  margin-left: -24px;
+  margin-left: calc(-1 * var(--va-gutter));
 
   > * {
     position: relative;
-    padding-left: 24px;
+    padding-left: var(--va-gutter);
 
     &::before {
       content: "·";
-      position: absolute; left: 10px;
+      position: absolute; left: calc(var(--va-gutter) / 2 - 2px);
       color: $meta-dot;
       font-style: normal; letter-spacing: 0;
     }
@@ -1045,10 +1047,11 @@ body:has(.va-detail) main section {
   margin: 0 0 18px;
 }
 .va-detail-meta {
-  display: flex; flex-wrap: wrap; gap: 6px 14px;
   font-size: 14px; color: $ink-muted; line-height: 1.4;
+  // Clips the separator of whichever item starts a line (see .va-pubmeta-items).
+  overflow: hidden;
 
-  .dot { color: $meta-dot; }
+  .va-pubmeta-items { row-gap: 6px; }
   .venue { color: $ink; font-style: italic; }
   .year, .status { color: $teal; letter-spacing: 0.02em; }
   .doi,
@@ -1070,11 +1073,13 @@ body:has(.va-detail) main section {
 .va-detail-authors {
   font-size: 15px; color: $ink-soft;
   margin-top: 14px; line-height: 1.55;
+  // Authors are separated the same way as the publication line below them
+  // (see .va-pubmeta-items), which also keeps each name on one line.
+  overflow: hidden;
 
-  .author { display: inline; }
+  .va-pubmeta-items { --va-gutter: 18px; row-gap: 0; }
   .author b { font-weight: 500; }
   .aff { color: $ink-faint; font-size: 13.5px; }
-  .sep { color: $meta-dot; margin: 0 6px; }
 }
 .va-detail-actions {
   display: flex; flex-wrap: wrap; gap: 10px 8px;
