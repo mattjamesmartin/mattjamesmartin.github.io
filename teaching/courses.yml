@@ -7,7 +7,6 @@
   actions:
     - name: "Syllabus"
       url: "syllabi/POLI709-Qualitative-Research-Syllabus-fa26.pdf"
-      icon: "fa-solid fa-file-pdf"
   date: 2026-08-16
 
 - code: "POLI 391"
@@ -19,7 +18,6 @@
   actions:
     - name: "Syllabus"
       url: "syllabi/POLI391-World-Constitutions-Syllabus-fa26.pdf"
-      icon: "fa-solid fa-file-pdf"
   date: 2026-08-16
 
 - code: "GOV 357L"
@@ -31,7 +29,6 @@
   actions:
     - name: "Syllabus"
       url: "syllabi/GOV357L-Judicial-Process-Syllabus-sp24.pdf"
-      icon: "fa-solid fa-file-pdf"
   date: 2024-01-01
 
 - code: "—"
@@ -43,5 +40,4 @@
   actions:
     - name: "Course site"
       url: "https://methodscamp.github.io/previous-editions/2023/"
-      icon: "fa-solid fa-globe"
   date: 2023-08-01

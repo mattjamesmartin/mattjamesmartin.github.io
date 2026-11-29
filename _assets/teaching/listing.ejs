@@ -30,7 +30,7 @@
     <div class="va-courseside">
       <% if (course.actions && course.actions.length) { %>
         <% for (const action of course.actions) { %>
-        <a class="va-publink" href="<%= action.url %>" target="_blank" rel="noopener noreferrer"><%= action.name %><% if (action.icon) { %> <i class="<%= action.icon %>"></i><% } %></a>
+        <a class="va-publink" href="<%= action.url %>" target="_blank" rel="noopener noreferrer"><%= action.name %></a>
         <% } %>
       <% } %>
     </div>

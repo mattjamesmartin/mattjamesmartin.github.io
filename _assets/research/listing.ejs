@@ -1,49 +1,52 @@
 ```{=html}
 <div class="list research-listing">
-<% for (const item of items) { %>
+<% for (const item of items) {
+     const info = item['pub-info'] || {};
+     // Quarto hands `author` to the template as a comma-joined string (not the
+     // array from the front matter); handle an array too in case that changes.
+     let authorStr = '';
+     if (typeof item.author === 'string') {
+       authorStr = item.author;
+     } else if (Array.isArray(item.author)) {
+       authorStr = item.author.map(a => (a && a.name) ? a.name : a).join(', ');
+     } else if (item.author) {
+       authorStr = String(item.author);
+     }
+     // The author line is shown only for co-authored work: on a personal site a
+     // lone "Matthew Martin" under every title is noise, and leaving it out
+     // makes the co-authored entries easy to spot.
+     const coauthored = authorStr.split(',').map(s => s.trim()).filter(Boolean).length > 1;
+%>
   <div class="va-pubentry" <%= metadataAttrs(item) %>>
     <div>
       <h3 class="va-pubtitle"><a href="<%- item.path %>"><%= item.title %></a></h3>
-      <div class="va-pubmeta">
-        <% if (item.author) {
-          let authorStr;
-          if (typeof item.author === 'string') {
-            authorStr = item.author;
-          } else if (Array.isArray(item.author)) {
-            authorStr = item.author.map(a => (a && a.name) ? a.name : a).join(', ');
-          } else {
-            authorStr = String(item.author);
-          }
-        %>
-        <span class="authors"><%= authorStr.replace(/Matthew Martin/g, '<b>Matthew Martin</b>') %></span>
-        <% } %>
-        <% if (item['pub-info'] && item['pub-info'].venue) { %>
-        <span class="dot">·</span>
-        <span class="venue"><%= item['pub-info'].venue %></span>
-        <% } %>
-        <% if (item['pub-info'] && item['pub-info'].venueDetail) { %>
-        <span class="dot">·</span>
-        <span><%= item['pub-info'].venueDetail %></span>
-        <% } %>
-        <% if (item['pub-info'] && item['pub-info'].status) { %>
-        <span class="dot">·</span>
-        <span class="status"><%= item['pub-info'].status %></span>
-        <% } %>
-        <% if (item['pub-info'] && item['pub-info'].year) { %>
-        <span class="dot">·</span>
-        <span class="year"><%= item['pub-info'].year %></span>
-        <% } %>
-      </div>
-      <% // Every research item (articles and works in progress) stores its
-         // summary in `pub-info.abstract`. Convert markdown emphasis (*x*) to
-         // italics. NOTE: in Quarto's EJS the output tags are reversed from
-         // standard EJS -- the raw output tag is the equals form and the dash
-         // form HTML-escapes, so we must use the equals form here or the tags
-         // come out escaped.
-         if (item['pub-info'] && item['pub-info'].abstract) {
-         const abstractHtml = item['pub-info'].abstract.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      <% if (coauthored) { %>
+      <div class="va-pubauthors"><%= authorStr.replace(/Matthew Martin/g, '<b>Matthew Martin</b>') %></div>
+      <% } %>
+      <% // Publication line. The separator dots are drawn in CSS
+         // (.va-pubmeta-items), not written here, so a wrapped line never
+         // starts or ends with a stray dot. %>
+      <% if (info.venue || info.venueDetail || info.status || info.year) { %>
+      <div class="va-pubmeta"><div class="va-pubmeta-items">
+        <% if (info.venue) { %><span class="venue"><%= info.venue %></span><% } %>
+        <% if (info.venueDetail) { %><span><%= info.venueDetail %></span><% } %>
+        <% if (info.status) { %><span class="status"><%= info.status %></span><% } %>
+        <% if (info.year) { %><span class="year"><%= info.year %></span><% } %>
+      </div></div>
+      <% } %>
+      <% // Abstract, collapsed behind a native <details> toggle (no script).
+         // Every research item stores its summary in `pub-info.abstract`.
+         // Convert markdown emphasis (*x*) to italics. NOTE: in Quarto's EJS
+         // the output tags are reversed from standard EJS -- the raw output
+         // tag is the equals form and the dash form HTML-escapes, so we must
+         // use the equals form here or the tags come out escaped.
+         if (info.abstract) {
+         const abstractHtml = info.abstract.replace(/\*([^*]+)\*/g, '<em>$1</em>');
       %>
-      <div class="va-pubblurb"><%= abstractHtml %></div>
+      <details class="va-abstract">
+        <summary>Abstract</summary>
+        <div class="va-pubblurb"><%= abstractHtml %></div>
+      </details>
       <% } %>
       <% // Category chips: Quarto's listing script (1.4+) expects the category
          // as base64 of its URI-encoded name, which utils.b64encode produces (it
@@ -57,13 +60,15 @@
       </div>
       <% } %>
     </div>
-    <% if (item['pub-info'] && item['pub-info'].links && item['pub-info'].links.length) { %>
+    <% // Links are text only here: the labels already say what each one is.
+       // The article pages show the same links as buttons, with their icons. %>
+    <% if (info.links && info.links.length) { %>
     <div class="va-publinks">
-      <% for (const link of item['pub-info'].links) { %>
+      <% for (const link of info.links) { %>
         <% if (link.local) { %>
-        <a class="va-publink" href="<%- item.path.substring(0, item.path.lastIndexOf('/')) %>/<%- link.url %>"><%= link.name %><% if (link.icon) { %> <i class="<%- link.icon %>"></i><% } %></a>
+        <a class="va-publink" href="<%- item.path.substring(0, item.path.lastIndexOf('/')) %>/<%- link.url %>"><%= link.name %></a>
         <% } else { %>
-        <a class="va-publink" href="<%- link.url %>"><%= link.name %><% if (link.icon) { %> <i class="<%- link.icon %>"></i><% } %></a>
+        <a class="va-publink" href="<%- link.url %>"><%= link.name %></a>
         <% } %>
       <% } %>
     </div>
