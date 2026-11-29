@@ -10,7 +10,7 @@ categories:
   - Teaching
 ---
 
-[![Image from Zohar, Bloom, and Inzlicht, "Against Frictionless AI," Communications Psychology 4, no. 39 (2026).](AI.jpeg)](https://www.nature.com/articles/s44271-026-00402-1)
+[![Image from Zohar, Bloom, and Inzlicht, "Against Frictionless AI," Communications Psychology 4, no. 39 (2026).](AI.jpeg){fig-alt="Chart plotting an outcome index against level of friction. Outcomes are low in a shaded zone labelled 'frictionless (AI),' where a point is marked 'chairlift,' and rise steeply to a point marked 'hiking,' beside the words 'learning, meaning, motivation.' The curve doubles as a mountain slope, with a hiker climbing it and a chairlift overhead."}](https://www.nature.com/articles/s44271-026-00402-1)
 
 ## The Problem
 

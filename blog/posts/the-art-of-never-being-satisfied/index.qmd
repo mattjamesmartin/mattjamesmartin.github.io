@@ -10,7 +10,7 @@ categories:
   - Writing
 ---
 
-![](Gettysburg.jpg)
+![](Gettysburg.jpg){fig-alt="White marble statue of a seated woman writing in a book, at the base of a monument, against a blue sky with clouds."}
 
 ## Introduction
 

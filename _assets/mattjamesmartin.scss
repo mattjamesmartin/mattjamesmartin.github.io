@@ -62,8 +62,8 @@ $measure: 640px;
 $home-width: 280px + 56px + $measure;
 
 // Text column on article and post pages: about 90 characters a line at the
-// 17px body size. Wider than $measure because here the text is the whole page,
-// and 640px looked pinched under 900px-wide photos.
+// 17px body size. Wider than $measure because here the text is the whole page.
+// Images on these pages are held to the same width.
 $post-measure: 720px;
 
 
@@ -1017,16 +1017,14 @@ body:has(.va-detail) main > section.level2:first-of-type > h2:first-child,
 body:has(.va-detail) main > p:first-of-type {
   margin-top: 0;
 }
-// Article and post pages are one centered column. The title block and body
-// prose are held to $post-measure and centered in the 900px content column;
-// figures keep the full column, so a wide photo extends equally past both edges
-// of the text and a narrower one sits centered on the same axis. (An earlier
+// Article and post pages are one centered column. The title block, body prose
+// and images are all held to $post-measure and centered in the 900px content
+// column, so everything shares the same left and right edges. (An earlier
 // version capped the text but left it flush left, which read as a narrow strip
 // with everything else off to one side.)
 // Only blocks in the main text flow are capped (direct children of main or of a
-// heading section), so figures, the photo gallery, margin notes, and anything
-// in its own wrapper div are untouched. Headings are capped too so their rule
-// matches the text below.
+// heading section), so margin notes and anything in its own wrapper div are
+// untouched. Headings are capped too so their rule matches the text below.
 .va-detail {
   max-width: $post-measure;
   margin-left: auto; margin-right: auto;
@@ -1043,9 +1041,23 @@ body:has(.va-detail) main section {
     max-width: $post-measure;
     margin-left: auto; margin-right: auto;
   }
-  // A paragraph that only wraps an image is a figure, not prose: full column,
-  // image centered like Quarto's own figures.
-  > p:has(img) { max-width: none; text-align: center; }
+}
+// Images fill the text column exactly, whatever their pixel size or any width
+// set in the post: left to their own size they came out at four different
+// widths, some overhanging the text and some not. This catches a bare image
+// (main > p), a captioned figure (figure > p) and the photo gallery's lead
+// image (div > p > a). Images in margin notes are left alone.
+body:has(.va-detail) main {
+  p:has(> img), p:has(> a > img) {
+    width: 100%;
+    max-width: $post-measure;
+    margin-left: auto; margin-right: auto;
+    > img, > a > img { width: 100%; max-width: 100%; height: auto; }
+  }
+  .column-margin p:has(img) {
+    max-width: none;
+    img { width: auto; }
+  }
 }
 .va-detail-title {
   font-size: 40px; line-height: 1.1;

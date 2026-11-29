@@ -10,7 +10,7 @@ categories:
   - Politics
 ---
 
-![*The Street* (1933) by Balthus, Museum of Modern Art.](thestreet.jpg)
+![*The Street* (1933) by Balthus, Museum of Modern Art.](thestreet.jpg){fig-alt="Painting of a city street populated by stiff, doll-like figures: a workman in white carrying a plank, a child playing with a racket and ball, a woman in black walking away, and several other passers-by."}
 
 A response to *The Harper Review's* autumn 2024 proposition, "You should love your country."
 
