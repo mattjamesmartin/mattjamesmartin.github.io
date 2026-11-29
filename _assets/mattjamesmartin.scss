@@ -870,7 +870,7 @@ body:has(#listing-posts) {
   padding: 0;
 }
 a.va-cv-download {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
   background: $teal;
   // Border on the filled button too, so it matches the outlined one's height.
   border: 1px solid $teal;
@@ -882,7 +882,6 @@ a.va-cv-download {
   transition: background .12s, border-color .12s, color .12s;
 
   &:hover { background: $teal-deep; border-color: $teal-deep; color: #fff; }
-  i, svg { font-size: 17px; width: 17px; height: 17px; }
 
   // Second-language button: outlined, the same primary/secondary pairing the
   // article pages use for "PDF (English)" / "PDF (Español)" (.va-detail-action).

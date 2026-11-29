@@ -8,10 +8,10 @@ toc: false
 ```{=html}
 <div class="va-cv-actions">
   <a class="va-cv-download" href="CV-eng.pdf" hreflang="en" target="_blank" rel="noopener">
-    Download CV (English) <i class="fa-solid fa-file-arrow-down"></i>
+    Download (English)
   </a>
   <a class="va-cv-download is-secondary" href="CV-esp.pdf" lang="es" hreflang="es" target="_blank" rel="noopener">
-    Descargar CV (Español) <i class="fa-solid fa-file-arrow-down"></i>
+    Descargar (Español)
   </a>
 </div>
 
