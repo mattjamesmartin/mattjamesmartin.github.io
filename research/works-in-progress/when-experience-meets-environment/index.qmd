@@ -19,7 +19,7 @@ pub-info:
   - name: Appendix
     url: appendix.pdf
     local: true
-    icon: fa-solid fa-paperclip
+    icon: fa-solid fa-file-pdf
 ---
 
 {{< meta pub-info.abstract >}}
