@@ -1,0 +1,21 @@
+---
+title: "Show Your Work: AI Disclosure as a Transparency Norm"
+description: "Argues that AI disclosure should be taught as a transparency norm rather than enforced as a rule, drawing on course policies for an undergraduate course and a graduate seminar."
+sort: 1
+author:
+  - name: Matthew Martin
+categories:
+  - Generative AI
+  - Teaching
+pub-info:
+  status: "Under review"
+  abstract: >-
+    Universities are contracting with generative artificial intelligence (AI) companies faster than instructors can adapt. Many course policies default to total bans or total silence, and neither approach prepares students to account for how they use these tools. I argue that AI disclosure should be taught as a transparency norm rather than enforced as a rule, and that documentation should scale with the depth of use. I draw on my experience developing AI policies for an undergraduate course on world constitutions and a graduate seminar on qualitative methods. Both courses shared one principle: students could use generative AI to refine thinking but not to generate it, and they had to document any substantive use of these tools. The mechanisms, however, were different: undergraduates completed a structured template to think before prompting, and graduate students wrote journal-style disclosure statements accounting for AI’s role in their research project. Semester-long conversations with both groups, including an anonymous undergraduate survey and a graduate seminar discussion, suggest that the norm travels across levels, but the mechanism must be tuned to its students, with their help. Treating disclosure as a habit of showing your work lets instructors foster accountability without resorting to surveillance.
+  links:
+  - name: Draft
+    url: show-your-work.pdf
+    local: true
+    icon: fa-solid fa-file-pdf
+---
+
+{{< meta pub-info.abstract >}}
